@@ -9,19 +9,19 @@ stages:
       size: 585
     params:
       params.yaml:
-        data.rows: 500
+        data.rows: 765
     outs:
     - path: data/raw/house.csv
       hash: md5
-      md5: ceb344598d12385ac0a464be0a41abb5
-      size: 9298
+      md5: 47ac26aa0a4a46f7fc17cd102cb616ce
+      size: 14208
   preprocess:
     cmd: python preprocess.py
     deps:
     - path: data/raw/house.csv
       hash: md5
-      md5: ceb344598d12385ac0a464be0a41abb5
-      size: 9298
+      md5: 47ac26aa0a4a46f7fc17cd102cb616ce
+      size: 14208
     - path: preprocess.py
       hash: md5
       md5: 7ee6c1bd8850ef278b05ae962c05add3
@@ -33,16 +33,16 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: f973a96d51f1d35078999fee0398aaf3.dir
-      size: 9322
+      md5: a6b18a9d22a660695db2561cbe78aef0.dir
+      size: 14232
       nfiles: 2
   train:
     cmd: python train.py
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: eeaf6ebac281af1ac9c27b7692285ebc
-      size: 7438
+      md5: 0b56f5fa91583667f35bddeec12ed427
+      size: 11374
     - path: train.py
       hash: md5
       md5: 50f2a484e07ee4d2ff74fa66887f9453
@@ -54,25 +54,25 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 3adb2c34375e749609f72ef499a6a5e8
-      size: 2133633
+      md5: 62533cd0503d63c1fecdab14512445e3
+      size: 2550657
   evaluate:
     cmd: python evaluate.py
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: be427477cb6b83104240e853c98b6056
-      size: 1884
+      md5: b14b876575f97473abf084245f50873e
+      size: 2858
     - path: evaluate.py
       hash: md5
       md5: 22d1b4cfe071077bdcbd23810a83820e
       size: 437
     - path: models/model.pkl
       hash: md5
-      md5: 3adb2c34375e749609f72ef499a6a5e8
-      size: 2133633
+      md5: 62533cd0503d63c1fecdab14512445e3
+      size: 2550657
     outs:
     - path: metrics.json
       hash: md5
-      md5: b96c5e626bc003df4d79c0a3869914f5
-      size: 35
+      md5: f00e652983b3da013c1ed2677c783342
+      size: 36
