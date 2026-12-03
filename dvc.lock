@@ -49,13 +49,13 @@ stages:
       size: 528
     params:
       params.yaml:
-        train.max_depth: 8
-        train.n_estimators: 100
+        train.max_depth: 12
+        train.n_estimators: 200
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 62533cd0503d63c1fecdab14512445e3
-      size: 2550657
+      md5: fa310d2e41b4dbaa4f9986964f7e320a
+      size: 10523169
   evaluate:
     cmd: python evaluate.py
     deps:
@@ -69,10 +69,10 @@ stages:
       size: 437
     - path: models/model.pkl
       hash: md5
-      md5: 62533cd0503d63c1fecdab14512445e3
-      size: 2550657
+      md5: fa310d2e41b4dbaa4f9986964f7e320a
+      size: 10523169
     outs:
     - path: metrics.json
       hash: md5
-      md5: f00e652983b3da013c1ed2677c783342
-      size: 36
+      md5: e572dcd3d25934a6f1437f0eed892b13
+      size: 37
