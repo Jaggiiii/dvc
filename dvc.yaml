@@ -1,0 +1,49 @@
+# dvc.yaml : defines the ML pipeline
+# DVC works out the stage order by matching outs (outputs) to deps (inputs)
+
+stages:
+
+  # Stage 1: create the raw dataset
+  generate:
+    cmd: python generate_data.py          # command DVC runs for this stage
+    deps:                                 # inputs: if these change, the stage reruns
+      - generate_data.py                  # the code itself
+    params:                               # settings read from params.yaml
+      - data.rows                         # number of houses to generate
+    outs:                                 # outputs: DVC tracks and stores these
+      - data/raw/house.csv                # raw data (replaces manual `dvc add`)
+
+  # Stage 2: clean the raw data and split into train/test
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+      - preprocess.py
+      - data/raw/house.csv                # output of the generate stage (this links the two)
+    params:
+      - split.test_size                   # share of data kept for testing
+      - split.seed                        # keeps the random split repeatable
+    outs:
+      - data/processed                    # folder with train.csv and test.csv
+
+  # Stage 3: train the model
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - data/processed/train.csv          # output of the preprocess stage
+    params:
+      - train.n_estimators                # number of trees
+      - train.max_depth                   # depth of each tree
+    outs:
+      - models/model.pkl                  # trained model, versioned by DVC
+
+  # Stage 4: test the model and record the results
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+      - evaluate.py
+      - models/model.pkl                  # output of the train stage
+      - data/processed/test.csv           # data the model has never seen
+    metrics:                              # special output: a metrics file DVC can compare
+      - metrics.json:
+          cache: false                    # keep it in Git (not DVC storage) so it is easy to diff
